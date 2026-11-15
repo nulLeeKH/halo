@@ -2,6 +2,11 @@
 
 **Home Agenda & Life Overview.** A photo frame for Raspberry Pi that also shows the time, weather and your calendar. It runs entirely on the device: no account, no cloud service, no separate dashboard server.
 
+<p align="center">
+  <img src="docs/images/landscape.jpg" alt="HALO in landscape: a photo with the clock and weather on top, today's and tomorrow's events and the month calendar below" height="300">
+  <img src="docs/images/portrait.jpg" alt="HALO in portrait: the same information stacked under the photo" height="300">
+</p>
+
 - Rotating photos from a folder, with fades and colors from the photo filling the margins
 - Today, the next scheduled day and the month, from any number of read-only ICS calendars
 - Current weather from Open-Meteo, and public holidays for your country
