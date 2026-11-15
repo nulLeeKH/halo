@@ -1,0 +1,52 @@
+# Copy this file to config.yaml. No account or API key is needed for weather/ICS.
+timezone: Asia/Seoul
+locale: ko-KR
+
+wifi:
+  ssid: ""
+  password: ""
+  country: KR
+
+display:
+  rotation: 0       # 0, 90, 180, 270; rotate the entire composition
+  layout: auto      # auto, landscape, portrait
+
+calendar:
+  week_start: sunday
+  refresh_minutes: 15
+  today_limit: 3
+  tomorrow_limit: 3 # portrait shows at most 2
+  holidays:
+    # country: KR     # defaults to the locale's country (ko-KR -> KR)
+    refresh_hours: 24
+  sources: []
+  # sources:
+  #   - name: Personal
+  #     url: "https://example.com/private-calendar.ics"
+  #     color: "#8AB4F8"
+
+weather:
+  provider: open-meteo
+  latitude: 37.5894   # example: Korea University, Seoul
+  longitude: 127.0323
+  refresh_minutes: 15
+
+background:
+  directory: photos # relative to this data folder; absolute paths also work
+  order: shuffle    # shuffle uses independent draws; repeats are intentional
+  seed: halo
+  interval:
+    unit: minute    # second, minute, hour, day, month
+    every: 5        # seconds/minutes: divisors of 60; hours: 24; months: 12
+  transition: fade
+  fade_seconds: 2
+  fit: contain     # contain keeps the entire photograph; cover fills the screen
+  ambient: palette  # palette fills contain margins with photo colors; off uses a solid background
+  ambient_strength: 0.7 # 0 to 1; controls margin color intensity
+  dim_opacity: 0.15
+  scan_seconds: 30
+
+# Optional app updates from GitHub Releases. Settings and photos are preserved.
+updates:
+  enabled: false
+  repository: nulLeeKH/halo

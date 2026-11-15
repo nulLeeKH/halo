@@ -1,0 +1,12 @@
+[Unit]
+Description=Check HALO app releases on GitHub
+After=network-online.target halo.service halo-update-recover.service
+Wants=network-online.target
+Requires=halo-update-recover.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/halo
+ExecStart=/opt/halo-node/bin/node /opt/halo/device/update.mjs
+TimeoutStartSec=15min
+UMask=0077

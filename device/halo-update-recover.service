@@ -1,0 +1,12 @@
+[Unit]
+Description=Recover an interrupted HALO app update
+After=local-fs.target halo-provision.service
+Before=halo-config.service halo.service halo-kiosk.service halo-update.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/halo-node/bin/node /usr/local/lib/halo-update/recover-update.mjs
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

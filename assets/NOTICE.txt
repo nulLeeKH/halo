@@ -1,0 +1,23 @@
+Public holidays
+
+Online: Google Calendar public holiday calendars, downloaded by each device
+for its own display. HALO does not redistribute this data.
+
+Offline fallback: date-holidays by commenthol, calculated on the device.
+https://github.com/commenthol/date-holidays
+Code: ISC. Holiday data: CC BY-SA 3.0, derived from Wikipedia articles.
+https://creativecommons.org/licenses/by-sa/3.0/
+HALO shifts the calculated three-day Korean Seollal span one day earlier
+(https://github.com/commenthol/date-holidays/issues/640).
+
+Weather
+
+Weather data by Open-Meteo, CC BY 4.0.
+https://open-meteo.com/
+https://open-meteo.com/en/licence
+https://creativecommons.org/licenses/by/4.0/
+HALO rounds temperatures and presents selected forecast fields.
+The public API is for non-commercial use under its service terms;
+commercial distribution must review the provider's API plan.
+
+Software dependencies retain their own licenses in node_modules.

@@ -1,0 +1,8 @@
+[Unit]
+Description=Recover an unresponsive HALO screen
+After=halo.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/halo-node/bin/node /opt/halo/device/watchdog.mjs
+TimeoutStartSec=20

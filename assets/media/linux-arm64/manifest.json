@@ -1,0 +1,6 @@
+{
+  "source": "https://deb.debian.org/debian/pool/main/libh/libheif/libheif-examples_1.19.8-1+deb13u1_arm64.deb",
+  "package_sha256": "57ff46fea3facaca904ca1d023fc9a6ac8caa3b0ae940cf667ae200dc1c92e2a",
+  "binary_sha256": "b03af04875b39de398a5c865dab7d7e3770fa75fc6a649279de86f406884bcf6",
+  "version": "1.19.8-1+deb13u1"
+}

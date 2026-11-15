@@ -1,0 +1,18 @@
+[Unit]
+Requires=halo-update-recover.service
+After=halo-update-recover.service
+Description=Apply HALO timezone and wireless settings
+After=local-fs.target NetworkManager.service
+Wants=NetworkManager.service
+Before=halo.service halo-kiosk.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/halo
+Environment=HALO_DATA_DIR=/boot/firmware/HALO
+ExecStart=/opt/halo-node/bin/node /opt/halo/device/apply-config.mjs
+RemainAfterExit=yes
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

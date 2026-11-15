@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for HALO app updates after boot and daily
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=24h
+RandomizedDelaySec=5min
+Unit=halo-update.service
+
+[Install]
+WantedBy=timers.target

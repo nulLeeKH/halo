@@ -1,0 +1,29 @@
+[Unit]
+Requires=halo-update-recover.service
+After=halo-update-recover.service
+Description=HALO local display server
+After=local-fs.target halo-config.service
+Wants=halo-config.service
+
+[Service]
+Type=simple
+User=halo
+Group=halo
+WorkingDirectory=/opt/halo
+Environment=HALO_DATA_DIR=/boot/firmware/HALO
+Environment=HALO_CACHE_DIR=/var/lib/halo
+Environment=NODE_ENV=production
+ExecStart=/opt/halo-node/bin/node /opt/halo/dist/server/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/halo
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

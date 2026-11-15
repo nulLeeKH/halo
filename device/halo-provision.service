@@ -1,0 +1,16 @@
+[Unit]
+Description=Prepare the preinstalled HALO appliance
+After=local-fs.target
+Before=halo-config.service halo.service halo-kiosk.service
+ConditionPathExists=!/var/lib/halo/provisioned
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/halo-provision
+RemainAfterExit=yes
+TimeoutStartSec=5min
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=multi-user.target

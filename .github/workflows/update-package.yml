@@ -1,0 +1,29 @@
+name: Build app update
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check && npm test && npm run build
+      - name: Prepare Linux ARM64 production dependencies
+        run: |
+          mkdir -p image/work/runtime
+          cp package.json package-lock.json image/work/runtime/
+          cd image/work/runtime
+          npm ci --omit=dev --os=linux --cpu=arm64 --libc=glibc --ignore-scripts --no-audit --no-fund
+      - run: python3 scripts/package-update.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-update
+          path: |
+            release/halo-update-arm64.tar.gz
+            release/halo-update.json
