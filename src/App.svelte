@@ -16,10 +16,10 @@
   let boundary: ReturnType<typeof setTimeout>;
   let disposed = false, fetching = false;
   $: settings = state?.settings;
-  $: now = DateTime.fromMillis(clock + offset, { zone: settings?.timezone ?? 'Asia/Seoul' });
+  $: now = DateTime.fromMillis(clock + offset, { zone: settings?.timezone ?? 'UTC' });
   $: currentDay = now.toISODate()!;
-  $: calendarDate = DateTime.fromISO(currentDay, { zone: settings?.timezone ?? 'Asia/Seoul' });
-  $: locale = settings?.locale ?? 'ko-KR';
+  $: calendarDate = DateTime.fromISO(currentDay, { zone: settings?.timezone ?? 'UTC' });
+  $: locale = settings?.locale ?? 'en-US';
   $: rotated = settings?.rotation === 90 || settings?.rotation === 270;
   $: displayWidth = rotated ? height : width;
   $: displayHeight = rotated ? width : height;

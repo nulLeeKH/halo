@@ -51,7 +51,7 @@ test('Finder AppleDouble sidecars are ignored instead of counted as broken pictu
     await writeFile(join(input, 'actually-broken.JPG'), 'not a JPEG');
     await library.scan(input); await prepareAll(library);
     assert.equal(library.entries.filter(e => e.ready).length, 6);
-    assert.equal(library.error, '사진 1개를 읽지 못해 건너뛰었습니다.');
+    assert.equal(library.error, 'Unreadable photos skipped: 1.');
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 test('ambient palettes follow photo colors and survive a library restart', async () => {

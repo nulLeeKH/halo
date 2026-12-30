@@ -21,3 +21,28 @@ playwright/.cache/
 .env.*
 *.pem
 *.key
+
+# AI, agent, IDE and editor artifacts
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.agents/
+.codex/
+.gemini/
+.cursor/
+.cursorrules
+.windsurf/
+.aider*
+.orca/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backups, patch leftovers and local archives
+*.bak
+*.orig
+*.rej
+*.tgz

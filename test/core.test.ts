@@ -36,6 +36,14 @@ test('YAML errors identify fields and never echo secrets', () => {
   assert.ok(!JSON.stringify(result.errors).includes('secret-value'));
   assert.ok(parseConfig('wifi: [broken').errors.length);
 });
+test('region-neutral defaults match the example, and explicit regional settings are kept', async () => {
+  const { config, errors } = parseConfig('');
+  assert.deepEqual(errors, []); assert.equal(config.timezone, 'UTC'); assert.equal(config.locale, 'en-US');
+  const example = parseConfig(await readFile('data/config.example.yaml', 'utf8'));
+  assert.deepEqual(example.errors, []); assert.deepEqual([example.config.timezone, example.config.locale, example.config.weather], [config.timezone, config.locale, config.weather]);
+  const korean = parseConfig('timezone: Asia/Seoul\nlocale: ko-KR').config;
+  assert.deepEqual([korean.timezone, korean.locale], ['Asia/Seoul', 'ko-KR']);
+});
 test('original seconds syntax and strict interval boundaries', () => {
   assert.deepEqual(parseConfig('background:\n  interval_seconds: 300').config.background.interval, { unit: 'minute', every: 5 });
   assert.ok(parseConfig('background:\n  interval_seconds: 420').errors.length);

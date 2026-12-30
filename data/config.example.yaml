@@ -1,6 +1,6 @@
 # Copy this file to config.yaml. No account or API key is needed for weather/ICS.
-timezone: Asia/Seoul
-locale: ko-KR
+timezone: UTC       # IANA name, e.g. Asia/Seoul or America/New_York
+locale: en-US       # en-US or ko-KR
 
 wifi:
   ssid: ""
@@ -17,7 +17,7 @@ calendar:
   today_limit: 3
   tomorrow_limit: 3 # portrait shows at most 2
   holidays:
-    # country: KR     # defaults to the locale's country (ko-KR -> KR)
+    # country: KR     # defaults to the locale's country (en-US -> US)
     refresh_hours: 24
   sources: []
   # sources:

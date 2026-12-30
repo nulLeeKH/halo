@@ -86,7 +86,7 @@ When offline, or for a year the download does not cover, holidays are calculated
 
 `display.rotation` accepts 0, 90, 180 or 270 degrees clockwise for the rendered content. For a monitor physically turned 90 degrees clockwise, use 270 to compensate. Automatic layout uses dimensions after rotation. Set `display.layout` to `landscape` or `portrait` to override it.
 
-`locale` supports `ko-KR` and `en-US`. The default remains `ko-KR`. It also sets the default holiday country.
+`locale` supports `ko-KR` and `en-US`. The default is `en-US`. It also sets the default holiday country. `timezone` takes an IANA name such as `Asia/Seoul` and defaults to `UTC`, so set it to your own timezone.
 
 | Environment variable | Default | Purpose |
 | --- | --- | --- |

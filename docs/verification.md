@@ -7,7 +7,7 @@ Status as of November 15, 2026. Version remains `0.1.0`. An earlier Pi 3 Model B
 | Check | Scope |
 | --- | --- |
 | Svelte / TypeScript | No errors or warnings |
-| Core and server tests | 32 checks covering shared defaults/feedback, snapshot validation, configuration, reproducible slots, ICS expansion, caching, photos, responsive configuration reloads and installation-script syntax |
+| Core and server tests | 33 checks covering shared defaults/feedback, snapshot validation, configuration, reproducible slots, ICS expansion, caching, photos, responsive configuration reloads and installation-script syntax |
 | Weather regression | Rain/snow/mixed labels follow daily precipitation totals, invalid probabilities are rejected, and current temperature remains independent of the daily minimum/maximum, including negative temperatures |
 | Update tests | Manifest validation, payload checksums, trusted release-asset paths, app activation, health-check rollback and interrupted-update recovery |
 | Chrome browser tests | Landscape, portrait, rotation, configuration errors, long event text, 30-day agenda search, photo fades and local API outages |

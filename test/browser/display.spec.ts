@@ -159,7 +159,7 @@ test('feedback center prioritizes configuration errors, restores status after co
   await expect(page.getByRole('status')).toContainText('다시 연결');
   await expect(page.getByRole('alert')).toHaveCount(0);
   await page.evaluate(() => localStorage.setItem('halo-state', JSON.stringify({ settings: {}, status: {} })));
-  await page.reload(); await expect(page.getByRole('alert')).toContainText('다시 연결');
+  await page.reload(); await expect(page.getByRole('alert')).toContainText('Reconnecting');
 });
 test('English configuration feedback and photo warnings share one localized message catalog', async ({ page }) => {
   const state = fixture(); state.settings.locale = 'en-US';

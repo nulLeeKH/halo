@@ -30,7 +30,7 @@ test('configuration feedback is localized, actionable, deduplicated and never in
   const model = screenFeedback(state, false, true, 'ko-KR');
   assert.deepEqual(model.status, []); assert.equal(model.blocking!.kind, 'configuration');
   if (model.blocking?.kind === 'configuration') assert.ok(model.blocking.errors[0].message.includes('비밀번호'));
-  assert.match(parseConfig('background:\n  interval:\n    unit: minute\n    every: 0').errors[0].message, /0보다 큰/);
+  assert.match(parseConfig('locale: ko-KR\nbackground:\n  interval:\n    unit: minute\n    every: 0').errors[0].message, /0보다 큰/);
 });
 test('recoverable notices use the same catalog and disappear when data recovers', () => {
   const state = screen();

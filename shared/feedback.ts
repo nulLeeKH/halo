@@ -42,10 +42,10 @@ const messages = {
 export type FeedbackCode = keyof typeof messages;
 export interface FeedbackIssue { code: FeedbackCode; values?: Values }
 export function isFeedbackCode(code: string): code is FeedbackCode { return Object.hasOwn(messages, code); }
-export function feedbackText(code: FeedbackCode, locale = 'ko-KR', values: Values = {}): string {
-  return messages[code][locale === 'en-US' ? 1 : 0].replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ''));
+export function feedbackText(code: FeedbackCode, locale = 'en-US', values: Values = {}): string {
+  return messages[code][locale === 'ko-KR' ? 0 : 1].replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ''));
 }
-export function issueText(issue: FeedbackIssue, locale = 'ko-KR'): string { return feedbackText(issue.code, locale, issue.values); }
+export function issueText(issue: FeedbackIssue, locale = 'en-US'): string { return feedbackText(issue.code, locale, issue.values); }
 export function failedStatus(previous: DataStatus, code: FeedbackCode): DataStatus {
   return { ...previous, error: feedbackText(code), issue: { code } };
 }
@@ -57,7 +57,7 @@ export interface ScreenFeedback {
   blocking: { kind: 'configuration'; title: string; hint: string; errors: ScreenState['errors'] } | { kind: 'connection'; message: string } | null;
 }
 // Both the footer and blocking view use this model. Do not show duplicate alerts.
-export function screenFeedback(state: ScreenState | null, connected: boolean, failed: boolean, locale = 'ko-KR'): ScreenFeedback {
+export function screenFeedback(state: ScreenState | null, connected: boolean, failed: boolean, locale = 'en-US'): ScreenFeedback {
   if (state?.errors.length) return {
     status: [], blocking: { kind: 'configuration', title: feedbackText('config_title', locale), hint: feedbackText('config_hint', locale),
       errors: state.errors.map(error => ({ ...error, message: error.issue ? issueText(error.issue, locale) : error.message })) },

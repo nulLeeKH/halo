@@ -8,7 +8,7 @@
   export let date: DateTime;
   export let now: DateTime;
   export let limit = 3;
-  export let locale = 'ko-KR';
+  export let locale = 'en-US';
   export let emptyText = '';
 </script>
 <section class="agenda" aria-label={title}>

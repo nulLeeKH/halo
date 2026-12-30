@@ -15,8 +15,8 @@ const interval = z.object({
 });
 export const configSchema = z.object({
   updates: z.object({ enabled: z.boolean().default(false), repository: z.string().regex(/^[\w.-]+\/[\w.-]+$/).default('nulLeeKH/halo') }).default({ enabled: false, repository: 'nulLeeKH/halo' }),
-  timezone: z.string().default('Asia/Seoul').refine(s => { try { new Intl.DateTimeFormat('en', { timeZone: s }); return true; } catch { return false; } }, 'config_timezone'),
-  locale: z.enum(['ko-KR', 'en-US']).default('ko-KR'),
+  timezone: z.string().default('UTC').refine(s => { try { new Intl.DateTimeFormat('en', { timeZone: s }); return true; } catch { return false; } }, 'config_timezone'),
+  locale: z.enum(['ko-KR', 'en-US']).default('en-US'),
   wifi: z.object({ ssid: z.string().refine(s => Buffer.byteLength(s) <= 32 && !/[\x00-\x1f\x7f]/.test(s), 'config_ssid').default(''), password: z.string().refine(s => !/[\x00-\x1f\x7f]/.test(s) && (!s || (s.length >= 8 && Buffer.byteLength(s) <= 63) || /^[a-fA-F0-9]{64}$/.test(s)), 'config_password').default(''), country: z.string().regex(/^[A-Z]{2}$/).default('KR') }).default({ ssid: '', password: '', country: 'KR' }),
   display: z.object({ rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).default(0), layout: z.enum(['auto', 'landscape', 'portrait']).default('auto') }).default({ rotation: 0, layout: 'auto' }),
   calendar: z.object({
@@ -41,10 +41,10 @@ function configError(path: string, code: FeedbackCode, locale: string, values?: 
   return { path, message: feedbackText(code, locale, values), issue: { code, values } };
 }
 export function parseConfig(contents: string): ConfigResult {
-  let locale = 'ko-KR';
+  let locale = 'en-US';
   try {
     const raw = parse(contents) ?? {};
-    locale = raw.locale === 'en-US' ? 'en-US' : 'ko-KR';
+    locale = raw.locale === 'ko-KR' ? 'ko-KR' : 'en-US';
     // Migrate the original seconds-only format without changing its meaning.
     if (raw.background?.interval_seconds !== undefined && !raw.background.interval) {
       const n = raw.background.interval_seconds;
@@ -75,6 +75,6 @@ export function parseConfig(contents: string): ConfigResult {
 }
 export async function loadConfig(file: string): Promise<ConfigResult> {
   try { return parseConfig(await readFile(file, 'utf8')); }
-  catch { return { config: defaults, errors: [configError('config.yaml', 'config_file', 'ko-KR')] }; }
+  catch { return { config: defaults, errors: [configError('config.yaml', 'config_file', 'en-US')] }; }
 }
 export function photoDirectory(config: Config, dataDir: string): string { return resolve(dataDir, config.background.directory); }
